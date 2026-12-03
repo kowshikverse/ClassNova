@@ -193,8 +193,109 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash TEXT NOT NULL,
     role TEXT NOT NULL DEFAULT 'admin',  -- admin, faculty, student
     linked_id INTEGER,  -- faculty.id or semester.id
+    student_id INTEGER,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+-- Academic services. Kept additive so existing attendance and timetable data remains intact.
+CREATE TABLE IF NOT EXISTS internal_marks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER NOT NULL,
+    subject_id INTEGER NOT NULL,
+    assessment_name TEXT NOT NULL,
+    marks REAL NOT NULL CHECK(marks >= 0),
+    max_marks REAL NOT NULL CHECK(max_marks > 0),
+    recorded_by INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(student_id, subject_id, assessment_name),
+    FOREIGN KEY(student_id) REFERENCES students(id),
+    FOREIGN KEY(subject_id) REFERENCES subjects(id),
+    FOREIGN KEY(recorded_by) REFERENCES faculty(id)
+);
+CREATE TABLE IF NOT EXISTS assignments (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    subject_id INTEGER NOT NULL,
+    title TEXT NOT NULL,
+    description TEXT DEFAULT '',
+    due_date TEXT NOT NULL,
+    created_by INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(subject_id) REFERENCES subjects(id),
+    FOREIGN KEY(created_by) REFERENCES faculty(id)
+);
+CREATE TABLE IF NOT EXISTS examinations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_name TEXT NOT NULL,
+    semester_id INTEGER NOT NULL,
+    subject_id INTEGER NOT NULL,
+    exam_date TEXT NOT NULL,
+    start_time TEXT NOT NULL,
+    end_time TEXT NOT NULL,
+    classroom_id INTEGER NOT NULL,
+    invigilator_id INTEGER,
+    status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','published')),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(semester_id) REFERENCES semesters(id),
+    FOREIGN KEY(subject_id) REFERENCES subjects(id),
+    FOREIGN KEY(classroom_id) REFERENCES classrooms(id),
+    FOREIGN KEY(invigilator_id) REFERENCES faculty(id),
+    UNIQUE(session_name, semester_id, subject_id)
+);
+CREATE TABLE IF NOT EXISTS support_tickets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER NOT NULL,
+    subject TEXT NOT NULL,
+    message TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'Pending' CHECK(status IN ('Pending','In Progress','Resolved','Rejected')),
+    assigned_to INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(student_id) REFERENCES students(id),
+    FOREIGN KEY(assigned_to) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS support_replies (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ticket_id INTEGER NOT NULL,
+    user_id INTEGER NOT NULL,
+    message TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(ticket_id) REFERENCES support_tickets(id) ON DELETE CASCADE,
+    FOREIGN KEY(user_id) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS leave_requests (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    student_id INTEGER NOT NULL,
+    start_date TEXT NOT NULL,
+    end_date TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'Pending' CHECK(status IN ('Pending','Approved','Rejected')),
+    reviewed_by INTEGER,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(student_id) REFERENCES students(id),
+    FOREIGN KEY(reviewed_by) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS chatbot_conversations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+CREATE TABLE IF NOT EXISTS chatbot_messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    conversation_id INTEGER NOT NULL,
+    role TEXT NOT NULL CHECK(role IN ('user','assistant')),
+    message TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY(conversation_id) REFERENCES chatbot_conversations(id) ON DELETE CASCADE
+);
+CREATE INDEX IF NOT EXISTS idx_attendance_student_date ON attendance_records(student_number, attendance_date);
+CREATE INDEX IF NOT EXISTS idx_exams_semester_date ON examinations(semester_id, exam_date, start_time);
+CREATE INDEX IF NOT EXISTS idx_notifications_user_unread ON notifications(user_type, user_id, is_read);
+CREATE INDEX IF NOT EXISTS idx_internal_marks_student ON internal_marks(student_id, created_at);
+CREATE INDEX IF NOT EXISTS idx_assignments_subject_due ON assignments(subject_id, due_date);
+CREATE INDEX IF NOT EXISTS idx_support_tickets_student ON support_tickets(student_id, status);
+CREATE INDEX IF NOT EXISTS idx_chatbot_messages_conversation ON chatbot_messages(conversation_id, id);
+CREATE INDEX IF NOT EXISTS idx_leave_requests_student ON leave_requests(student_id, status);
 
 -- ML model metadata
 CREATE TABLE IF NOT EXISTS ml_models (

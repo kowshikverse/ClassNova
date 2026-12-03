@@ -19,6 +19,9 @@
             <li><a href="#" onclick="return showFacultySection(event, 'attendance')"><span class="icon">&#9989;</span> Attendance</a></li>
             <li><a href="#" onclick="return showFacultySection(event, 'swap')"><span class="icon">&#128260;</span> Swap Requests</a></li>
             <li><a href="#" onclick="return showFacultySection(event, 'preferences')"><span class="icon">&#9881;</span> Preferences</a></li>
+            <li><a href="#" onclick="return showFacultySection(event, 'academic-tools')"><span class="icon">&#128218;</span> Academic Tools</a></li>
+            <li><a href="#" onclick="return showFacultySection(event, 'faculty-support')"><span class="icon">&#128172;</span> Student Support</a></li>
+            <li><a href="#" onclick="return showFacultySection(event, 'faculty-announcements')"><span class="icon">&#128276;</span> Announcements</a></li>
         </ul>
         <div style="padding:1.5rem; margin-top:auto; border-top:1px solid rgba(255,255,255,0.08);">
             <button class="btn btn-secondary btn-full btn-sm" onclick="logout()">Logout</button>
@@ -137,6 +140,14 @@
             </div>
         </section>
 
+        <section id="fac-academic-tools" class="section" style="display:none;"><div class="top-bar"><div><p class="section-kicker">TEACHING TOOLS</p><h1>Academic Management</h1></div></div>
+            <div class="panel"><div class="panel-header"><h3>Post an assignment</h3></div><div class="panel-body"><form id="faculty-assignment-form" class="form-row"><div class="form-group"><label>Subject</label><select name="subject_id" id="fac-assignment-subject" required></select></div><div class="form-group"><label>Title</label><input name="title" required></div><div class="form-group"><label>Due date</label><input name="due_date" type="date" required></div><div class="form-group"><label>Description</label><input name="description" maxlength="4000"></div><button class="btn btn-primary">Post assignment</button></form></div></div>
+            <div class="panel"><div class="panel-header"><h3>Record internal marks</h3></div><div class="panel-body"><form id="faculty-marks-form" class="form-row"><div class="form-group"><label>Student and subject</label><select name="student_subject" id="fac-student-subject" required></select></div><div class="form-group"><label>Assessment</label><input name="assessment_name" required></div><div class="form-group"><label>Marks</label><input name="marks" type="number" min="0" step="0.01" required></div><div class="form-group"><label>Maximum marks</label><input name="max_marks" type="number" min="0.01" step="0.01" required></div><button class="btn btn-primary">Save marks</button></form></div></div>
+            <div class="panel"><div class="panel-header"><h3>Invigilation schedule</h3></div><div class="panel-body" id="fac-invigilation-list"></div></div>
+        </section>
+        <section id="fac-faculty-support" class="section" style="display:none;"><div class="top-bar"><div><p class="section-kicker">STUDENT SERVICES</p><h1>Student Support</h1></div></div><div class="panel"><div class="panel-header"><h3>Support requests for your classes</h3></div><div class="panel-body" id="faculty-support-list"></div></div><div class="panel"><div class="panel-header"><h3>Academic leave requests</h3></div><div class="panel-body" id="faculty-leave-list"></div></div></section>
+        <section id="fac-faculty-announcements" class="section" style="display:none;"><div class="top-bar"><div><p class="section-kicker">CAMPUS COMMUNICATION</p><h1>Announcements</h1></div></div><div class="panel"><div class="panel-body" id="faculty-announcement-list"></div></div></section>
+
         <!-- Preferences -->
         <section id="fac-preferences" class="section" style="display:none;">
             <div class="top-bar">
@@ -170,6 +181,9 @@
         document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
         evt?.currentTarget?.classList.add('active');
         if (name === 'swap') loadFacultySwapRequests();
+        if (name === 'academic-tools') loadFacultyAcademicTools();
+        if (name === 'faculty-support') loadFacultySupport();
+        if (name === 'faculty-announcements') loadFacultyAnnouncements();
         if (name === 'preferences') loadFacultyPrefs();
         if (name === 'attendance') loadAttendanceClasses();
         return false;
@@ -325,6 +339,20 @@
         return `${day}${req.requested_timeslot_id ? ` / Slot ${req.requested_timeslot_id}` : ''}`;
     }
 
+    async function loadFacultyAcademicTools(){
+        const [subjects,students,exams]=await Promise.all([API.get('/api/faculty-subjects'),API.get('/api/faculty/students'),API.get('/api/examinations')]);
+        const subjectSelect=document.getElementById('fac-assignment-subject');if(Array.isArray(subjects))subjectSelect.innerHTML=subjects.map(s=>`<option value="${s.subject_id}">${s.subject_code} · ${s.subject_name}</option>`).join('');
+        const studentSelect=document.getElementById('fac-student-subject');if(Array.isArray(students))studentSelect.innerHTML=students.map(s=>`<option value="${s.id}:${s.subject_id}">${s.name} (${s.student_number}) · ${s.subject_code}</option>`).join('');
+        const list=document.getElementById('fac-invigilation-list');if(list&&Array.isArray(exams))list.innerHTML=exams.length?`<table class="data-table"><thead><tr><th>Date</th><th>Subject</th><th>Time</th><th>Room</th></tr></thead><tbody>${exams.map(x=>`<tr><td>${x.exam_date}</td><td>${x.subject_code} · ${x.subject_name}</td><td>${x.start_time}–${x.end_time}</td><td>${x.classroom_name}</td></tr>`).join('')}</tbody></table>`:'<p class="text-muted">No invigilation assignments.</p>';
+    }
+    document.getElementById('faculty-assignment-form')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;const r=await API.post('/api/faculty/assignments',{subject_id:Number(f.subject_id.value),title:f.title.value,due_date:f.due_date.value,description:f.description.value});if(r?.error){alert(r.error);return;}f.reset();alert('Assignment posted.');});
+    document.getElementById('faculty-marks-form')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;const [student_id,subject_id]=f.student_subject.value.split(':').map(Number);const r=await API.post('/api/faculty/marks',{student_id,subject_id,assessment_name:f.assessment_name.value,marks:Number(f.marks.value),max_marks:Number(f.max_marks.value)});if(r?.error){alert(r.error);return;}alert('Marks saved.');});
+    async function loadFacultySupport(){const [rows,leaves]=await Promise.all([API.get('/api/support'),API.get('/api/leaves')]);const el=document.getElementById('faculty-support-list');if(!Array.isArray(rows)||!el)return;el.innerHTML=rows.length?rows.map(x=>`<article class="alert alert-info"><strong>#${x.id} · ${htmlText(x.subject)} · ${htmlText(x.status)}</strong><p>${htmlText(x.student_name)} (${htmlText(x.student_number)}) · ${htmlText(x.course_code)} ${x.semester_number}</p><p>${htmlText(x.message)}</p><button class="btn btn-secondary btn-sm" onclick="facultyTicketReply(${x.id})">Reply</button><button class="btn btn-primary btn-sm" onclick="facultyTicketResolve(${x.id})">Mark in progress</button></article>`).join(''):'<p class="text-muted">No requests for your subjects.</p>';const leaveEl=document.getElementById('faculty-leave-list');if(leaveEl&&Array.isArray(leaves))leaveEl.innerHTML=leaves.length?leaves.map(x=>`<article class="alert alert-info"><strong>#${x.id} · ${htmlText(x.student_name)} · ${htmlText(x.status)}</strong><p>${htmlText(x.start_date)} – ${htmlText(x.end_date)} · ${htmlText(x.reason)}</p>${x.status==='Pending'?`<button class="btn btn-success btn-sm" onclick="facultyReviewLeave(${x.id},'Approved')">Approve</button> <button class="btn btn-danger btn-sm" onclick="facultyReviewLeave(${x.id},'Rejected')">Reject</button>`:''}</article>`).join(''):'<p class="text-muted">No leave requests for your subjects.</p>';}
+    async function facultyReviewLeave(id,status){const r=await API.put('/api/leaves',{id,status});if(r?.error)alert(r.error);else loadFacultySupport();}
+    async function loadFacultyAnnouncements(){const rows=await API.get('/api/notifications');const el=document.getElementById('faculty-announcement-list');if(!Array.isArray(rows)||!el)return;const announcements=rows.filter(x=>x.message.startsWith('Announcement:'));el.innerHTML=announcements.length?announcements.map(x=>`<div class="alert alert-info"><strong>${htmlText(x.created_at)}</strong><p>${htmlText(x.message.replace(/^Announcement:\s*/,''))}</p></div>`).join(''):'<p class="text-muted">No announcements yet.</p>';}
+    async function facultyTicketReply(id){const message=prompt('Reply to the student:');if(!message?.trim())return;const r=await API.post('/api/support',{ticket_id:id,message:message.trim()});if(r?.error)alert(r.error);}
+    async function facultyTicketResolve(id){const r=await API.post('/api/support',{ticket_id:id,status:'In Progress'});if(r?.error)alert(r.error);else loadFacultySupport();}
+
     document.addEventListener('DOMContentLoaded', async () => {
         await populateFilters();
         await populateSwapTimeslots();
@@ -334,6 +362,7 @@
             select.disabled = true;
             loadMySchedule();
         }
+        document.getElementById('attendance-date')?.setAttribute('value',new Date().toISOString().slice(0,10));
     });
 </script>
 </body>

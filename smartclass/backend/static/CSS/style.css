@@ -997,3 +997,22 @@ body:not(.login-page) { background: #f5f7fb; color: #1e293b; font-family: Inter,
     .notification-actions { width: 100%; flex-wrap: wrap; }
     .stats-grid { grid-template-columns: 1fr 1fr; }
 }
+
+/* Student assistant and academic service panels */
+.student-chat { position: fixed; z-index: 1400; right: 24px; bottom: 24px; font-family: inherit; }
+.chat-launch { width: 58px; height: 58px; border: 0; border-radius: 50%; color: #fff; background: #2864d7; box-shadow: 0 10px 30px #102c5840; font-size: 25px; cursor: pointer; }
+.chat-panel { display: none; position: absolute; right: 0; bottom: 72px; width: min(360px, calc(100vw - 32px)); height: 440px; border: 1px solid #dce4ef; border-radius: 16px; background: #fff; box-shadow: 0 18px 55px #102c5829; overflow: hidden; }
+.student-chat.open .chat-panel { display: flex; flex-direction: column; }
+.chat-panel header { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #f6f8fc; border-bottom: 1px solid #e7edf5; }
+.chat-panel header button, .chat-suggestions button { border: 0; color: #315ca8; background: transparent; cursor: pointer; }
+.chat-history { flex: 1; padding: 14px; overflow: auto; font-size: 13px; }
+.chat-message { max-width: 88%; margin: 8px 0; padding: 10px 12px; border-radius: 12px; white-space: pre-wrap; }
+.chat-message.user { margin-left: auto; color: #fff; background: #2864d7; }
+.chat-message.assistant { background: #f0f4f9; }
+.chat-message.typing { opacity: .65; }
+.chat-suggestions { display: flex; gap: 8px; padding: 0 12px 10px; }
+.chat-suggestions button { padding: 7px 9px; border: 1px solid #dce4ef; border-radius: 20px; font-size: 11px; }
+#chat-form { display: flex; gap: 7px; padding: 10px; border-top: 1px solid #e7edf5; }
+#chat-form input { min-width: 0; flex: 1; }
+#chat-form button { border: 0; border-radius: 8px; padding: 0 13px; color: #fff; background: #2864d7; }
+@media(max-width:480px) { .student-chat { right: 14px; bottom: 14px; } .chat-panel { right: -4px; height: min(440px, 70vh); } }

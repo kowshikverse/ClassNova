@@ -26,6 +26,16 @@ New student logins:
 student1 / student123
 student2 / student123
 student3 / student123
+
+## Academic management additions
+
+The existing SQLite database is extended additively when the application starts. Existing department, student, timetable, attendance, and notification records are retained. The migration adds a `student_id` link to student user accounts and creates tables for examinations, internal marks, assignments, support tickets and replies, and student assistant conversations and messages. It also adds lookup indexes. Demo student accounts are linked to roster rows during initialization. Back up `database/scheduler.db` before deploying schema changes.
+
+The student assistant uses a grounded local FAQ/data response when no LLM endpoint is configured. To enable an OpenAI-compatible chat endpoint, set `LLM_API_KEY`, `LLM_API_URL` (the chat completions URL), and optionally `LLM_MODEL` in the deployment environment. Do not commit these values.
+
+## Render deployment
+
+Set the Render service root directory to `smartclass/backend`, use `pip install -r requirements.txt` as the build command, and `gunicorn --preload wsgi:application` as the start command. Set `SECRET_KEY` to a private random value. The WSGI entry point runs the additive database initializer before serving requests. SQLite data on Render needs a mounted persistent disk; set `DATABASE_PATH` to a database file on that disk if records must survive instance replacement.
 ## Project Structure
 
 ```
