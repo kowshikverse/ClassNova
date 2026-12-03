@@ -200,7 +200,7 @@
                 <div style="display:flex; justify-content:space-between; gap:1rem; align-items:flex-start;">
                     <div>
                         <strong>${new Date(n.created_at).toLocaleDateString()}</strong>
-                        <div style="margin-top:0.35rem;">${n.message}</div>
+                        <div style="margin-top:0.35rem;">${htmlText(n.message.startsWith('Announcement:') ? `Admin message: ${n.message.slice('Announcement:'.length).trim()}` : n.message)}</div>
                     </div>
                     <div class="notification-card-actions">
                         <span class="badge ${n.is_read ? 'badge-info' : 'badge-warning'}">${n.is_read ? 'Read' : 'New'}</span>

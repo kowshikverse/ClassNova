@@ -910,14 +910,14 @@ def get_notifications():
 def announcements_api():
     db=get_db()
     if request.method=='GET':
-        return jsonify(dict_rows(db.execute("SELECT MIN(id) id, user_type, message, MIN(created_at) created_at FROM notifications WHERE message LIKE 'Announcement:%' GROUP BY user_type,message,created_at ORDER BY created_at DESC LIMIT 100").fetchall()))
+        return jsonify(dict_rows(db.execute("SELECT MIN(id) id, user_type, message, MIN(created_at) created_at FROM notifications WHERE message LIKE 'Admin message:%' OR message LIKE 'Announcement:%' GROUP BY user_type,message,created_at ORDER BY created_at DESC LIMIT 100").fetchall()))
     data=get_json_data(); audience=data.get('audience','student'); message=(data.get('message') or '').strip()
     if audience not in ('student','faculty','all') or not message or len(message)>2000:return jsonify({'error':'Choose a valid audience and enter a message of up to 2000 characters'}),400
     kinds=('student','faculty') if audience=='all' else (audience,)
     for kind in kinds:
         recipients=db.execute("SELECT id FROM users WHERE role=?",(kind,)).fetchall()
         for recipient in recipients:
-            db.execute("INSERT INTO notifications(user_type,user_id,message) VALUES(?,?,?)",(kind,recipient['id'],'Announcement: '+message))
+            db.execute("INSERT INTO notifications(user_type,user_id,message) VALUES(?,?,?)",(kind,recipient['id'],'Admin message: '+message))
     db.commit();return jsonify({'status':'published'}),201
 
 
