@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101b35">
+    <title>Sign in | Classpace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/CSS/style.css">
+</head>
+<body class="login-page">
+    <main class="login-shell">
+        <section class="login-panel" aria-labelledby="login-title">
+            <a class="login-brand" href="#" aria-label="Classpace home">
+                <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+                <span>classpace<span class="brand-period">.</span></span>
+            </a>
+
+            <div class="login-content">
+                <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR CAMPUS, IN SYNC</div>
+                <h1 id="login-title">Welcome<br>back<span class="title-period">.</span></h1>
+                <p class="login-intro">Sign in to manage your classes, schedules, and campus life.</p>
+
+                <div class="login-roles" role="group" aria-label="Choose your account type">
+                    <button type="button" class="login-role active" data-role="student" aria-pressed="true"><span class="role-icon">S</span>Student</button>
+                    <button type="button" class="login-role" data-role="faculty" aria-pressed="false"><span class="role-icon">F</span>Faculty</button>
+                    <button type="button" class="login-role" data-role="admin" aria-pressed="false"><span class="role-icon">A</span>Admin</button>
+                </div>
+
+                <div id="login-alert" role="status" aria-live="polite"></div>
+
+                <form class="login-form" onsubmit="handleLogin(event)">
+                    <input type="hidden" name="role" value="student">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <div class="login-input-wrap">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20v-1.5a7 7 0 0 1 14 0V20z"></path></svg>
+                            <input id="username" type="text" name="username" required placeholder="Your username" autocomplete="username" autofocus>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="login-input-wrap">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>
+                            <input id="password" type="password" name="password" required placeholder="Enter your password" autocomplete="current-password">
+                        </div>
+                        <label class="password-toggle"><input type="checkbox" onclick="toggleLoginPassword(this)"><span>Show password</span></label>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full login-submit">Sign in <span aria-hidden="true">→</span></button>
+                </form>
+
+                <p class="login-help"><span class="help-lock" aria-hidden="true">✓</span> Your campus account is secure</p>
+            </div>
+            <footer class="login-footer">© 2025 Classpace <span>·</span> Made for better campus days</footer>
+        </section>
+
+        <aside class="login-visual" aria-label="A clearer view of your week">
+            <div class="visual-orb orb-one"></div><div class="visual-orb orb-two"></div>
+            <div class="visual-topline"><span class="visual-logo">C</span><span>SMART CAMPUS PLATFORM</span></div>
+            <div class="visual-copy">
+                <div class="visual-kicker">LESS CHAOS. MORE CLASS.</div>
+                <h2>Make room<br>for what<br><em>matters.</em></h2>
+                <p>Your week, thoughtfully organized.</p>
+            </div>
+            <div class="schedule-card">
+                <div class="schedule-heading"><div><span class="schedule-label">YOUR WEEK</span><strong>Monday, 14 Oct</strong></div><span class="schedule-menu">•••</span></div>
+                <div class="schedule-row"><span class="schedule-time">09:00</span><span class="schedule-bar bar-lilac"><b>Data Structures</b><small>Room 204 · Lecture</small></span></div>
+                <div class="schedule-row"><span class="schedule-time">11:30</span><span class="schedule-bar bar-mint"><b>Design Thinking</b><small>Studio B · Workshop</small></span></div>
+                <div class="schedule-row"><span class="schedule-time">14:00</span><span class="schedule-bar bar-peach"><b>Machine Learning</b><small>Room 108 · Lecture</small></span></div>
+                <div class="schedule-foot"><span><i></i> All caught up</span><span>3 classes today</span></div>
+            </div>
+            <div class="visual-caption"><span>01</span><span class="caption-line"></span><span>YOUR CAMPUS, IN SYNC</span></div>
+        </aside>
+    </main>
+    <script src="/static/JS/app.js"></script>
+</body>
+</html>
