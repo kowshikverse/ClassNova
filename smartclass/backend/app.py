@@ -17,7 +17,7 @@ app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'smart-scheduler-secret-2025')
 
 DB_PATH = os.path.abspath(os.environ.get(
-    'DATABASE_PATH', os.path.join(os.path.dirname(__file__), '..', 'database', 'scheduler.db')
+    'DATABASE_PATH', os.path.join(os.path.dirname(__file__), 'database', 'scheduler.db')
 ))
 
 
@@ -54,8 +54,8 @@ def get_json_data():
 def init_db():
     """Initialize database from schema and seed files."""
     db = sqlite3.connect(DB_PATH)
-    schema_path = os.path.join(os.path.dirname(__file__), '..', 'database', 'schema.sql')
-    seed_path = os.path.join(os.path.dirname(__file__), '..', 'database', 'seed_data.sql')
+    schema_path = os.path.join(os.path.dirname(__file__), 'database', 'schema.sql')
+    seed_path = os.path.join(os.path.dirname(__file__), 'database', 'seed_data.sql')
 
     with open(schema_path) as f:
         db.executescript(f.read())
@@ -183,13 +183,6 @@ def roles_required(*allowed_roles):
 
 @app.route('/')
 def index():
-    if 'user_id' in session:
-        role = session.get('role', 'admin')
-        if role == 'faculty':
-            return redirect(url_for('faculty_page'))
-        elif role == 'student':
-            return redirect(url_for('student_page'))
-        return redirect(url_for('dashboard_page'))
     return redirect(url_for('login_page'))
 
 

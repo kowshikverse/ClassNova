@@ -57,10 +57,10 @@ Yogi/
 │   └── static/
 │       ├── css/style.css       # Application styles
 │       └── js/app.js           # Frontend JavaScript
-├── database/
-│   ├── schema.sql              # Database schema
-│   ├── seed_data.sql           # Sample data
-│   └── scheduler.db            # SQLite database (auto-created)
+│   ├── database/
+│   │   ├── schema.sql          # Database schema
+│   │   ├── seed_data.sql       # Sample data
+│   │   └── scheduler.db        # SQLite database
 ├── docs/
 │   └── PROJECT_REPORT.md       # Full project documentation
 ├── requirements.txt
