@@ -201,7 +201,11 @@ def login_page():
 @app.route('/dashboard')
 @roles_required('admin')
 def dashboard_page():
-    return render_template('dashboard.html')
+    return render_template('dashboard.html', current_user={
+        'id': session.get('user_id'),
+        'username': session.get('username'),
+        'role': session.get('role'),
+    })
 
 
 @app.route('/faculty-view')
@@ -224,6 +228,224 @@ def student_page():
         'role': session.get('role'),
         'linked_id': session.get('linked_id'),
     })
+
+
+@app.route('/campus')
+@roles_required('admin', 'faculty', 'student')
+def campus_page():
+    return render_template('campus.html', current_user={
+        'username': session.get('username'),
+        'role': session.get('role'),
+    })
+
+
+@app.route('/api/smartbuddy/chat', methods=['GET', 'POST', 'DELETE'])
+@roles_required('admin', 'faculty', 'student')
+def smartbuddy_chat():
+    """Authenticated, role-scoped assistant API backed by existing chat tables."""
+    db = get_db()
+    user_id = session['user_id']
+    if request.method == 'DELETE':
+        db.execute("DELETE FROM chatbot_conversations WHERE user_id=?", (user_id,))
+        db.commit()
+        return jsonify({'status': 'cleared'})
+
+    conversation = db.execute(
+        "SELECT id FROM chatbot_conversations WHERE user_id=? ORDER BY id DESC LIMIT 1",
+        (user_id,),
+    ).fetchone()
+    if not conversation:
+        cur = db.execute("INSERT INTO chatbot_conversations(user_id) VALUES(?)", (user_id,))
+        conversation = {'id': cur.lastrowid}
+        db.commit()
+
+    if request.method == 'GET':
+        messages = db.execute(
+            "SELECT role,message,created_at FROM chatbot_messages WHERE conversation_id=? ORDER BY id",
+            (conversation['id'],),
+        ).fetchall()
+        return jsonify({
+            'role': session.get('role'),
+            'username': session.get('username'),
+            'messages': dict_rows(messages),
+        })
+
+    prompt = (get_json_data().get('message') or '').strip()
+    if not prompt or len(prompt) > 1000:
+        return jsonify({'error': 'Enter a message up to 1000 characters'}), 400
+
+    db.execute("INSERT INTO chatbot_messages(conversation_id,role,message) VALUES(?,'user',?)",
+               (conversation['id'], prompt))
+    answer, safe_context = _smartbuddy_answer(db, session.get('role'), prompt)
+    api_key = os.environ.get('LLM_API_KEY')
+    endpoint = os.environ.get('LLM_API_URL')
+    if api_key and endpoint and safe_context:
+        try:
+            payload = json.dumps({
+                'model': os.environ.get('LLM_MODEL', 'gpt-4o-mini'),
+                'messages': [
+                    {'role': 'system', 'content': (
+                        'You are SmartBuddy, a friendly assistant for a college. Answer using only the '
+                        'provided, role-scoped SmartClass context. Do not infer or invent personal, '
+                        'academic, attendance, exam, or campus records. If context lacks the answer, '
+                        'say so and suggest the relevant dashboard. Keep answers concise. Context: ' + safe_context
+                    )},
+                    {'role': 'user', 'content': prompt},
+                ],
+            }).encode()
+            req = urllib.request.Request(endpoint, data=payload, headers={
+                'Authorization': 'Bearer ' + api_key,
+                'Content-Type': 'application/json',
+            })
+            with urllib.request.urlopen(req, timeout=8) as response:
+                result = json.loads(response.read().decode())
+                generated = result['choices'][0]['message']['content'].strip()
+                if generated:
+                    answer = generated[:4000]
+        except Exception:
+            app.logger.info('SmartBuddy LLM unavailable; using its rule-based response.')
+
+    db.execute("INSERT INTO chatbot_messages(conversation_id,role,message) VALUES(?,'assistant',?)",
+               (conversation['id'], answer))
+    db.commit()
+    return jsonify({'answer': answer})
+
+
+def _smartbuddy_answer(db, role, prompt):
+    """Answer record questions with queries scoped to the authenticated actor."""
+    words = prompt.lower()
+    today = date.today()
+    today_text = today.isoformat()
+    weekday = today.weekday()
+    safe_context = ''
+
+    if role == 'student':
+        student = _current_student(db)
+        if not student:
+            return 'I could not find a student profile linked to this account. Please contact your administrator.', ''
+        student_number = student['student_number']
+        semester_id = student['semester_id']
+        if any(term in words for term in ('attendance', 'absent', 'present', 'percentage')):
+            rows = db.execute("""SELECT sub.name,COUNT(ar.id) total,
+                SUM(CASE WHEN ar.status IN ('present','late') THEN 1 ELSE 0 END) attended
+                FROM subjects sub LEFT JOIN timetable_entries te ON te.subject_id=sub.id
+                AND te.timetable_version=(SELECT MAX(timetable_version) FROM timetable_entries)
+                LEFT JOIN attendance_records ar ON ar.entry_id=te.id AND ar.student_number=?
+                WHERE sub.semester_id=? GROUP BY sub.id ORDER BY sub.name""",
+                (student_number, semester_id)).fetchall()
+            items = [f"{r['name']}: {round(100 * (r['attended'] or 0) / r['total'], 1)}% ({r['attended'] or 0}/{r['total']})"
+                     for r in rows if r['total']]
+            overall = db.execute("""SELECT COUNT(*) total,SUM(CASE WHEN ar.status IN ('present','late') THEN 1 ELSE 0 END) attended
+                FROM timetable_entries te JOIN attendance_records ar ON ar.entry_id=te.id
+                WHERE te.semester_id=? AND ar.student_number=? AND te.timetable_version=(SELECT MAX(timetable_version) FROM timetable_entries)""",
+                (semester_id, student_number)).fetchone()
+            total_pct = round(100 * (overall['attended'] or 0) / overall['total'], 1) if overall['total'] else None
+            answer = 'Your overall recorded attendance is ' + (f"{total_pct}% ({overall['attended'] or 0}/{overall['total']} classes). " if total_pct is not None else 'not available yet. ')
+            answer += 'By subject: ' + ('; '.join(items) + '.' if items else 'attendance has not been recorded yet.')
+            return answer, answer
+        if any(term in words for term in ('exam', 'examination', 'test')):
+            rows = db.execute("""SELECT e.exam_date,e.start_time,e.end_time,sub.name subject,cr.name room FROM examinations e
+                JOIN subjects sub ON sub.id=e.subject_id JOIN classrooms cr ON cr.id=e.classroom_id
+                WHERE e.semester_id=? AND e.status='published' AND e.exam_date>=? ORDER BY e.exam_date,e.start_time""",
+                (semester_id, today_text)).fetchall()
+            answer = 'Your upcoming published exams: ' + ('; '.join(f"{r['subject']} on {r['exam_date']} at {r['start_time']}–{r['end_time']} in {r['room']}" for r in rows) if rows else 'there are no upcoming published exams.')
+            return answer, answer
+        if any(term in words for term in ('timetable', 'schedule', 'class', 'today', 'tomorrow')):
+            day = (weekday + (1 if 'tomorrow' in words else 0)) % 7
+            rows = db.execute("""SELECT sub.name subject,te.day_of_week,ts.start_time,ts.end_time,cr.name room
+                FROM timetable_entries te JOIN subjects sub ON sub.id=te.subject_id JOIN timeslots ts ON ts.id=te.timeslot_id
+                JOIN classrooms cr ON cr.id=te.classroom_id WHERE te.semester_id=? AND te.day_of_week=?
+                AND te.timetable_version=(SELECT MAX(timetable_version) FROM timetable_entries) ORDER BY ts.slot_number""",
+                (semester_id, day)).fetchall() if day < 5 else []
+            day_name = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][day]
+            answer = f"Your {day_name} timetable: " + ('; '.join(f"{r['start_time']}–{r['end_time']} {r['subject']} in {r['room']}" for r in rows) if rows else 'no classes are scheduled.')
+            return answer, answer
+        if any(term in words for term in ('assignment', 'deadline', 'due', 'homework')):
+            rows = db.execute("""SELECT a.title,a.due_date,sub.name subject FROM assignments a JOIN subjects sub ON sub.id=a.subject_id
+                WHERE sub.semester_id=? AND a.due_date>=? ORDER BY a.due_date""", (semester_id, today_text)).fetchall()
+            answer = 'Your upcoming assignments: ' + ('; '.join(f"{r['title']} ({r['subject']}) due {r['due_date']}" for r in rows) if rows else 'there are no upcoming assignments.')
+            return answer, answer
+        if any(term in words for term in ('mark', 'grade', 'score', 'result')):
+            rows = db.execute("""SELECT sub.name subject,m.assessment_name,m.marks,m.max_marks FROM internal_marks m
+                JOIN subjects sub ON sub.id=m.subject_id WHERE m.student_id=? ORDER BY m.created_at DESC""", (student['id'],)).fetchall()
+            answer = 'Your recorded marks: ' + ('; '.join(f"{r['subject']} · {r['assessment_name']}: {r['marks']}/{r['max_marks']}" for r in rows) if rows else 'no marks have been recorded yet.')
+            return answer, answer
+        if any(term in words for term in ('college', 'campus', 'announcement', 'notification', 'notice', 'news')):
+            rows = db.execute("""SELECT message,created_at FROM notifications WHERE user_type='student'
+                AND (user_id IS NULL OR user_id=?) ORDER BY created_at DESC LIMIT 8""", (session['user_id'],)).fetchall()
+            answer = 'Your latest campus updates: ' + ('; '.join(f"{r['created_at']}: {r['message'].replace('Admin message:', '').replace('Announcement:', '').strip()}" for r in rows) if rows else 'there are no recent announcements. Check your Notifications page for new updates.')
+            return answer, answer
+        safe_context = f"Student {student['name']} is enrolled in {student['course_name']}, semester {student['semester_number']}. Do not disclose records for other students."
+        return 'I can help with your attendance, timetable, upcoming exams, assignments, marks, and campus announcements. What would you like to check?', safe_context
+
+    if role == 'faculty':
+        faculty_id = session.get('linked_id')
+        faculty = db.execute("SELECT name FROM faculty WHERE id=?", (faculty_id,)).fetchone()
+        if not faculty:
+            return 'I could not find a faculty profile linked to this account. Please contact your administrator.', ''
+        scope = "sub.id IN (SELECT subject_id FROM faculty_subjects WHERE faculty_id=?)"
+        if any(term in words for term in ('attendance', 'absent', 'present', 'percentage')):
+            rows = db.execute(f"""SELECT sub.name subject,COUNT(ar.id) total,
+                SUM(CASE WHEN ar.status IN ('present','late') THEN 1 ELSE 0 END) attended,
+                COUNT(DISTINCT ar.student_number) students
+                FROM subjects sub JOIN timetable_entries te ON te.subject_id=sub.id
+                LEFT JOIN attendance_records ar ON ar.entry_id=te.id AND ar.attendance_date=?
+                WHERE {scope} AND te.timetable_version=(SELECT MAX(timetable_version) FROM timetable_entries)
+                GROUP BY sub.id ORDER BY sub.name""", (today_text, faculty_id)).fetchall()
+            items = [f"{r['subject']}: {r['attended'] or 0}/{r['total']} marked records across {r['students']} students" for r in rows]
+            answer = "Today's attendance for your subjects: " + ('; '.join(items) if items else 'no attendance records have been entered yet.')
+            return answer, answer
+        if any(term in words for term in ('student', 'class summary', 'class size', 'how many')):
+            rows = db.execute(f"""SELECT sub.name subject,COUNT(DISTINCT st.id) students FROM subjects sub
+                LEFT JOIN students st ON st.semester_id=sub.semester_id WHERE {scope} GROUP BY sub.id ORDER BY sub.name""",
+                (faculty_id,)).fetchall()
+            answer = 'Your class summaries: ' + ('; '.join(f"{r['subject']}: {r['students']} students" for r in rows) if rows else 'no assigned classes were found.')
+            return answer, answer
+        if any(term in words for term in ('assignment', 'academic task', 'deadline', 'due')):
+            rows = db.execute("""SELECT a.title,a.due_date,sub.name subject FROM assignments a
+                JOIN subjects sub ON sub.id=a.subject_id WHERE a.created_by=? AND a.due_date>=? ORDER BY a.due_date""",
+                (faculty_id, today_text)).fetchall()
+            answer = 'Your upcoming assignments: ' + ('; '.join(f"{r['title']} ({r['subject']}) due {r['due_date']}" for r in rows) if rows else 'you have no upcoming assignments posted.')
+            return answer, answer
+        if any(term in words for term in ('today', 'timetable', 'schedule', 'class', 'tomorrow')):
+            day = (weekday + (1 if 'tomorrow' in words else 0)) % 7
+            rows = db.execute("""SELECT sub.name subject,te.day_of_week,ts.start_time,ts.end_time,cr.name room FROM timetable_entries te
+                JOIN subjects sub ON sub.id=te.subject_id JOIN timeslots ts ON ts.id=te.timeslot_id JOIN classrooms cr ON cr.id=te.classroom_id
+                WHERE te.faculty_id=? AND te.day_of_week=? AND te.timetable_version=(SELECT MAX(timetable_version) FROM timetable_entries)
+                ORDER BY ts.slot_number""", (faculty_id, day)).fetchall() if day < 5 else []
+            day_name = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][day]
+            answer = f"Your {day_name} teaching schedule: " + ('; '.join(f"{r['start_time']}–{r['end_time']} {r['subject']} in {r['room']}" for r in rows) if rows else 'no classes are scheduled.')
+            return answer, answer
+        rows = db.execute("SELECT sub.name FROM subjects sub WHERE " + scope + " ORDER BY sub.name", (faculty_id,)).fetchall()
+        safe_context = 'Faculty member ' + faculty['name'] + ' is assigned to: ' + (', '.join(r['name'] for r in rows) if rows else 'no subjects currently.')
+        return 'I can look up today’s teaching schedule, attendance summaries for your classes, and class sizes. Which would help?', safe_context
+
+    if role == 'admin':
+        if any(term in words for term in ('student', 'faculty', 'statistics', 'stats', 'enrollment')):
+            students = db.execute("SELECT COUNT(*) FROM students").fetchone()[0]
+            faculty = db.execute("SELECT COUNT(*) FROM faculty").fetchone()[0]
+            semesters = db.execute("SELECT COUNT(*) FROM semesters").fetchone()[0]
+            answer = f"Current academic overview: {students} students, {faculty} faculty members, and {semesters} semesters."
+            return answer, answer
+        if any(term in words for term in ('attendance', 'absent', 'present', 'percentage')):
+            row = db.execute("""SELECT COUNT(*) total,SUM(CASE WHEN status IN ('present','late') THEN 1 ELSE 0 END) attended,
+                COUNT(DISTINCT student_number) students FROM attendance_records WHERE attendance_date=?""", (today_text,)).fetchone()
+            pct = round(100 * row['attended'] / row['total'], 1) if row['total'] else None
+            answer = f"Today's attendance: {row['attended'] or 0}/{row['total']} recorded marks across {row['students']} students" + (f" ({pct}%)." if pct is not None else '; attendance has not been recorded yet.')
+            return answer, answer
+        if any(term in words for term in ('room', 'classroom', 'capacity', 'space')):
+            rows = db.execute("SELECT name,capacity,room_type FROM classrooms WHERE is_active=1 ORDER BY name").fetchall()
+            answer = f"There are {len(rows)} active classrooms" + (': ' + '; '.join(f"{r['name']} ({r['capacity']} seats, {r['room_type']})" for r in rows) if rows else '.')
+            return answer, answer
+        if any(term in words for term in ('exam', 'examination', 'schedule')):
+            rows = db.execute("SELECT status,COUNT(*) count FROM examinations WHERE exam_date>=? GROUP BY status", (today_text,)).fetchall()
+            counts = {r['status']: r['count'] for r in rows}
+            answer = f"Upcoming examinations: {counts.get('published', 0)} published and {counts.get('draft', 0)} drafts. You can review or generate schedules in Examination Scheduler."
+            return answer, answer
+        answer = 'I can summarize student and faculty counts, today’s attendance, active classrooms, and upcoming examination schedules. What would you like to see?'
+        return answer, 'SmartClass has admin dashboard tools for enrollment, attendance, classrooms, and examination scheduling.'
+
+    return 'I could not identify your SmartClass role. Please sign in again.', ''
 
 
 # ─── Auth API ────────────────────────────────────────────────────────

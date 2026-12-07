@@ -1,0 +1,380 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] /Count 5 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 863 >>
+stream
+BT /F2 10.50 Tf 0.408 0.525 0.459 rg 1 0 0 1 223.68 647.50 Tm (SMARTCLASS / PROJECT ENHANCEMENT) Tj ET
+BT /F2 21.00 Tf 0.149 0.239 0.196 rg 1 0 0 1 182.52 605.14 Tm (SmartBuddy & Smart Campus) Tj ET
+BT /F1 12.00 Tf 0.451 0.510 0.467 rg 1 0 0 1 153.12 574.42 Tm (AI Digital Assistant and Campus Discovery Experience) Tj ET
+BT /F2 9.50 Tf 0.541 0.616 0.557 rg 1 0 0 1 273.42 521.08 Tm (PROJECT REPORT) Tj ET
+BT /F1 10.50 Tf 0.322 0.392 0.353 rg 1 0 0 1 205.67 498.54 Tm (Prepared for the SmartClass application) Tj ET
+BT /F1 9.00 Tf 0.482 0.533 0.494 rg 1 0 0 1 173.70 482.18 Tm (Technology: Flask ... SQLite ... HTML ... CSS ... JavaScript) Tj ET
+BT /F1 9.00 Tf 0.518 0.569 0.525 rg 1 0 0 1 272.93 430.30 Tm (7 December 2026) Tj ET
+0.863 0.898 0.867 RG 54 42 m 558 42 l S
+BT /F1 8 Tf 0.46 0.53 0.48 rg 1 0 0 1 250 28 Tm (SmartBuddy & Smart Campus  /  Page 1) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 6338 >>
+stream
+0.85 0.89 0.86 RG 54 755 m 558 755 l S
+BT /F2 8 Tf 0.42 0.52 0.45 rg 1 0 0 1 54 764 Tm (SMARTCLASS  /  ENHANCEMENT REPORT) Tj ET
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 709.50 Tm (Executive Summary) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 689.50 Tm (This report documents two related user-facing enhancements to SmartClass: SmartBuddy, a role-aware) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 676.30 Tm (digital assistant available from the administrator, faculty, and student dashboards; and Smart Campus,) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 663.10 Tm (a campus discovery page that gives users a more welcoming visual entry point and links back to their) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 649.90 Tm (role-specific workspace.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 630.70 Tm (SmartBuddy reuses the application...s Flask session authentication, SQLite database connection, and) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 617.50 Tm (existing chatbot conversation tables. Its rule-based responses query SmartClass records according to) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 604.30 Tm (the signed-in user...s role. An optional OpenAI-compatible language-model endpoint can be enabled) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 591.10 Tm (through environment variables; the assistant continues to work with deterministic responses when no) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 577.90 Tm (LLM is configured.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 558.70 Tm (The Smart Campus page uses an editorial, responsive design to introduce campus spaces and community.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 545.50 Tm (Its illustrated space cards are currently conceptual content rather than live inventory. This report) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 532.30 Tm (records that distinction so readers can assess the current scope accurately.) Tj ET
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 494.60 Tm (1. Project Context) Tj ET
+BT /F2 12.00 Tf 0.333 0.455 0.380 rg 1 0 0 1 54.00 464.10 Tm (1.1 Existing application) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 447.10 Tm (SmartClass is an existing Flask web application for academic timetable scheduling. It provides) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 433.90 Tm (separate administrator, faculty, and student workspaces, backed by SQLite and browser-based HTML, CSS,) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 420.70 Tm (and JavaScript. Existing modules cover timetable generation and viewing, attendance, examination) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 407.50 Tm (scheduling, assignments, academic records, notifications, and student support.) Tj ET
+BT /F2 12.00 Tf 0.333 0.455 0.380 rg 1 0 0 1 54.00 377.80 Tm (1.2 Enhancement goals) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 360.80 Tm (... Give each authenticated actor a quick way to ask questions about the information already available) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 347.60 Tm (to that role.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 331.15 Tm (... Keep assistant responses grounded in role-scoped database queries and preserve per-user chat) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 317.95 Tm (history.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 301.50 Tm (... Add a more exploratory campus page without replacing the operational dashboard workflows.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 285.05 Tm (... Make both experiences responsive and visually consistent with the SmartClass interface.) Tj ET
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 250.10 Tm (2. SmartBuddy Overview) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 230.10 Tm (SmartBuddy is a floating chat assistant positioned at the lower-right of each actor dashboard. The) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 216.90 Tm (user opens a compact panel, selects a suggested question or types a message, and receives a response) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 203.70 Tm (from the Flask API. Conversation messages are saved in the existing chatbot_conversations and) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 190.50 Tm (chatbot_messages tables, associated with the authenticated application user.) Tj ET
+BT /F2 12.00 Tf 0.333 0.455 0.380 rg 1 0 0 1 54.00 160.80 Tm (2.1 Role capabilities) Tj ET
+0.210 0.340 0.280 rg 54 128.80 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 153.80 m 558 153.80 l S
+BT /F2 8.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 140.80 Tm (Role) Tj ET
+0.88 0.91 0.88 RG 0.4 w 143.60 128.80 m 143.60 153.80 l S
+BT /F2 8.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 149.60 140.80 Tm (Implemented assistance) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 128.80 m 558 128.80 l S
+0.960 0.975 0.960 rg 54 96.40 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 128.80 m 558 128.80 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 115.80 Tm (Administrator) Tj ET
+0.88 0.91 0.88 RG 0.4 w 143.60 96.40 m 143.60 128.80 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 149.60 115.80 Tm (Student, faculty, and semester counts; current-day attendance summary; active classroom list and) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 149.60 105.60 Tm (capacities; upcoming examination counts and scheduler guidance.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 96.40 m 558 96.40 l S
+1.000 1.000 1.000 rg 54 64.00 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 96.40 m 558 96.40 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 83.40 Tm (Faculty) Tj ET
+0.88 0.91 0.88 RG 0.4 w 143.60 64.00 m 143.60 96.40 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 149.60 83.40 Tm (Today...s or selected weekday teaching schedule; attendance summary for assigned subjects; class) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 149.60 73.20 Tm (sizes for subjects assigned to the faculty member; assignments posted by that faculty member.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 64.00 m 558 64.00 l S
+0.863 0.898 0.867 RG 54 42 m 558 42 l S
+BT /F1 8 Tf 0.46 0.53 0.48 rg 1 0 0 1 250 28 Tm (SmartBuddy & Smart Campus  /  Page 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 7632 >>
+stream
+0.85 0.89 0.86 RG 54 755 m 558 755 l S
+BT /F2 8 Tf 0.42 0.52 0.45 rg 1 0 0 1 54 764 Tm (SMARTCLASS  /  ENHANCEMENT REPORT) Tj ET
+0.960 0.975 0.960 rg 54 695.40 504 42.60 re f
+0.84 0.88 0.85 RG 0.45 w 54 738.00 m 558 738.00 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 725.00 Tm (Student) Tj ET
+0.88 0.91 0.88 RG 0.4 w 143.60 695.40 m 143.60 738.00 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 149.60 725.00 Tm (Own attendance percentage and subject breakdown; own semester timetable; published exams for the) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 149.60 714.80 Tm (student...s semester; semester assignments; own internal marks; campus notices addressed to that) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 149.60 704.60 Tm (student.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 695.40 m 558 695.40 l S
+BT /F2 12.00 Tf 0.333 0.455 0.380 rg 1 0 0 1 54.00 661.90 Tm (2.2 Interaction design) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 644.90 Tm (... Floating launcher opens an animated panel with a clear role label and assistant greeting.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 628.45 Tm (... Role-specific quick suggestions surface common questions for each actor.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 612.00 Tm (... An animated typing indicator appears while the assistant is processing a request.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 595.55 Tm (... The interface supports message history, clearing the conversation, error messages, loading states,) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 582.35 Tm (keyboard dismissal, and a responsive mobile layout.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 565.90 Tm (... Messages are inserted as text in the browser to prevent conversation content from being) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 552.70 Tm (interpreted as HTML.) Tj ET
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 517.75 Tm (3. SmartBuddy Architecture) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 497.75 Tm (The front end is implemented as a shared JavaScript module and CSS component loaded by the existing) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 484.55 Tm (dashboard templates. It calls a dedicated authenticated Flask endpoint. The server identifies role and) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 471.35 Tm (user from the existing session rather than accepting a role supplied by the browser.) Tj ET
+0.210 0.340 0.280 rg 54 437.15 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 462.15 m 558 462.15 l S
+BT /F2 8.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 449.15 Tm (Layer) Tj ET
+0.88 0.91 0.88 RG 0.4 w 160.40 437.15 m 160.40 462.15 l S
+BT /F2 8.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 166.40 449.15 Tm (Implementation) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 437.15 m 558 437.15 l S
+0.960 0.975 0.960 rg 54 412.15 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 437.15 m 558 437.15 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 424.15 Tm (Dashboard UI) Tj ET
+0.88 0.91 0.88 RG 0.4 w 160.40 412.15 m 160.40 437.15 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 424.15 Tm (Shared floating assistant loaded by dashboard.html, faculty.html, and student.html.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 412.15 m 558 412.15 l S
+1.000 1.000 1.000 rg 54 379.75 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 412.15 m 558 412.15 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 399.15 Tm (Browser logic) Tj ET
+0.88 0.91 0.88 RG 0.4 w 160.40 379.75 m 160.40 412.15 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 399.15 Tm (static/JS/smartbuddy.js handles initialization, history display, quick questions, sending,) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 388.95 Tm (clear, loading, and errors.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 379.75 m 558 379.75 l S
+0.960 0.975 0.960 rg 54 347.35 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 379.75 m 558 379.75 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 366.75 Tm (Presentation) Tj ET
+0.88 0.91 0.88 RG 0.4 w 160.40 347.35 m 160.40 379.75 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 366.75 Tm (SmartBuddy styles are appended to static/CSS/style.css and include glass styling, gradients,) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 356.55 Tm (transitions, reduced-motion support, and mobile sizing.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 347.35 m 558 347.35 l S
+1.000 1.000 1.000 rg 54 314.95 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 347.35 m 558 347.35 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 334.35 Tm (API) Tj ET
+0.88 0.91 0.88 RG 0.4 w 160.40 314.95 m 160.40 347.35 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 334.35 Tm (GET, POST, and DELETE /api/smartbuddy/chat are protected by the existing role authorization) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 324.15 Tm (decorator.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 314.95 m 558 314.95 l S
+0.960 0.975 0.960 rg 54 282.55 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 314.95 m 558 314.95 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 301.95 Tm (Persistence) Tj ET
+0.88 0.91 0.88 RG 0.4 w 160.40 282.55 m 160.40 314.95 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 301.95 Tm (Existing chatbot_conversations and chatbot_messages tables; conversation history is associated) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 291.75 Tm (with users.id.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 282.55 m 558 282.55 l S
+1.000 1.000 1.000 rg 54 250.15 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 282.55 m 558 282.55 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 269.55 Tm (Data access) Tj ET
+0.88 0.91 0.88 RG 0.4 w 160.40 250.15 m 160.40 282.55 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 269.55 Tm (Rule-based SQL queries use the logged-in role, linked faculty record, or linked student record) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 166.40 259.35 Tm (to set their scope.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 250.15 m 558 250.15 l S
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 208.65 Tm (4. Role-Aware Data and Privacy) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 188.65 Tm (SmartBuddy does not accept an actor ID in its chat request. It derives the user ID, role, student) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 175.45 Tm (link, and faculty link from the Flask session. The API is restricted to admin, faculty, and student) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 162.25 Tm (roles. Chat history reads and clears are constrained to the authenticated user...s own conversations.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 143.05 Tm (... Student attendance and marks queries use the authenticated student record; one student...s) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 129.85 Tm (personal records are not returned to another student.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 113.40 Tm (... Student examinations and assignments are restricted to the student...s semester, and examination) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 100.20 Tm (results include published exams only.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 83.75 Tm (... Faculty schedule, class-size, attendance, and assignment queries are scoped to that faculty) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 70.55 Tm (member...s assigned subjects or authored assignments.) Tj ET
+0.863 0.898 0.867 RG 54 42 m 558 42 l S
+BT /F1 8 Tf 0.46 0.53 0.48 rg 1 0 0 1 250 28 Tm (SmartBuddy & Smart Campus  /  Page 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Length 7212 >>
+stream
+0.85 0.89 0.86 RG 54 755 m 558 755 l S
+BT /F2 8 Tf 0.42 0.52 0.45 rg 1 0 0 1 54 764 Tm (SMARTCLASS  /  ENHANCEMENT REPORT) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 728.00 Tm (... Administrator answers provide operational summaries and classroom/examination information) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 714.80 Tm (available to the administrator role.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 698.35 Tm (... If an LLM is configured, only a role-scoped context summary and the current question are sent to) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 685.15 Tm (the configured endpoint. The API key is read from LLM_API_KEY; the endpoint is read from LLM_API_URL;) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 671.95 Tm (LLM_MODEL is optional.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 655.50 Tm (... If the LLM request fails or is not configured, the application retains its rule-based answer path.) Tj ET
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 620.55 Tm (5. Smart Campus Page) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 600.55 Tm (Smart Campus is a discovery and orientation page, not a second timetable or room-management) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 587.35 Tm (application. It gives the campus experience a warmer visual tone, introduces focus, creative, and) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 574.15 Tm (outdoor space concepts, and provides a direct return path to the user...s own workspace. A campus) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 560.95 Tm (navigation link is available from the three existing role dashboards.) Tj ET
+BT /F2 12.00 Tf 0.333 0.455 0.380 rg 1 0 0 1 54.00 531.25 Tm (5.1 Purpose) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 514.25 Tm (... Provide a welcoming, visually distinct campus landing page for students, faculty, and) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 501.05 Tm (administrators.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 484.60 Tm (... Encourage users to explore campus life and spaces between operational tasks.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 468.15 Tm (... Keep access to role-specific dashboards one click away.) Tj ET
+BT /F2 12.00 Tf 0.333 0.455 0.380 rg 1 0 0 1 54.00 441.20 Tm (5.2 Current scope and limitations) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 424.20 Tm (The illustrated space cards and community copy are static, conceptual content. They do not currently) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 411.00 Tm (query live room availability, campus maps, events, student clubs, or booking systems. The page should) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 397.80 Tm (therefore be treated as a discovery concept, while live classroom and timetable information remains) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 384.60 Tm (available in the existing SmartClass modules.) Tj ET
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 346.90 Tm (6. Implementation Changes) Tj ET
+0.210 0.340 0.280 rg 54 311.90 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 336.90 m 558 336.90 l S
+BT /F2 8.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 323.90 Tm (File) Tj ET
+0.88 0.91 0.88 RG 0.4 w 194.00 311.90 m 194.00 336.90 l S
+BT /F2 8.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 200.00 323.90 Tm (Change) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 311.90 m 558 311.90 l S
+0.960 0.975 0.960 rg 54 279.50 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 311.90 m 558 311.90 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 298.90 Tm (backend/app.py) Tj ET
+0.88 0.91 0.88 RG 0.4 w 194.00 279.50 m 194.00 311.90 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 298.90 Tm (Adds the SmartBuddy chat route and role-scoped answer logic; passes the authenticated) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 288.70 Tm (administrator identity to the dashboard template.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 279.50 m 558 279.50 l S
+1.000 1.000 1.000 rg 54 247.10 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 279.50 m 558 279.50 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 266.50 Tm (backend/static/JS/smartbuddy.js) Tj ET
+0.88 0.91 0.88 RG 0.4 w 194.00 247.10 m 194.00 279.50 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 266.50 Tm (Adds shared client-side chat behavior, suggestions, history rendering, typing state,) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 256.30 Tm (clear action, and error handling.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 247.10 m 558 247.10 l S
+0.960 0.975 0.960 rg 54 214.70 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 247.10 m 558 247.10 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 234.10 Tm (backend/static/CSS/style.css) Tj ET
+0.88 0.91 0.88 RG 0.4 w 194.00 214.70 m 194.00 247.10 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 234.10 Tm (Adds the assistant...s responsive glassmorphism panel, launcher, message styles,) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 223.90 Tm (animations, and reduced-motion behavior.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 214.70 m 558 214.70 l S
+1.000 1.000 1.000 rg 54 189.70 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 214.70 m 558 214.70 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 201.70 Tm (backend/templates/dashboard.html) Tj ET
+0.88 0.91 0.88 RG 0.4 w 194.00 189.70 m 194.00 214.70 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 201.70 Tm (Loads SmartBuddy on the administrator dashboard.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 189.70 m 558 189.70 l S
+0.960 0.975 0.960 rg 54 164.70 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 189.70 m 558 189.70 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 176.70 Tm (backend/templates/faculty.html) Tj ET
+0.88 0.91 0.88 RG 0.4 w 194.00 164.70 m 194.00 189.70 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 176.70 Tm (Loads SmartBuddy on the faculty dashboard.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 164.70 m 558 164.70 l S
+1.000 1.000 1.000 rg 54 132.30 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 164.70 m 558 164.70 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 151.70 Tm (backend/templates/student.html) Tj ET
+0.88 0.91 0.88 RG 0.4 w 194.00 132.30 m 194.00 164.70 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 151.70 Tm (Replaces the older student-only chat widget with the shared SmartBuddy interface;) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 141.50 Tm (existing student chat API remains available.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 132.30 m 558 132.30 l S
+0.960 0.975 0.960 rg 54 107.30 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 132.30 m 558 132.30 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 119.30 Tm (backend/templates/campus.html) Tj ET
+0.88 0.91 0.88 RG 0.4 w 194.00 107.30 m 194.00 132.30 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 200.00 119.30 Tm (Provides the campus discovery page and links back to the correct role workspace.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 107.30 m 558 107.30 l S
+0.863 0.898 0.867 RG 54 42 m 558 42 l S
+BT /F1 8 Tf 0.46 0.53 0.48 rg 1 0 0 1 250 28 Tm (SmartBuddy & Smart Campus  /  Page 4) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+13 0 obj
+<< /Length 7501 >>
+stream
+0.85 0.89 0.86 RG 54 755 m 558 755 l S
+BT /F2 8 Tf 0.42 0.52 0.45 rg 1 0 0 1 54 764 Tm (SMARTCLASS  /  ENHANCEMENT REPORT) Tj ET
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 709.50 Tm (7. Verification) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 689.50 Tm (Verification used Flask...s test client with a temporary SQLite database initialized from the project) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 676.30 Tm (schema and seed data. The test database was removed after the checks.) Tj ET
+0.210 0.340 0.280 rg 54 642.10 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 667.10 m 558 667.10 l S
+BT /F2 8.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 60.00 654.10 Tm (Check) Tj ET
+0.88 0.91 0.88 RG 0.4 w 227.60 642.10 m 227.60 667.10 l S
+BT /F2 8.20 Tf 1.000 1.000 1.000 rg 1 0 0 1 233.60 654.10 Tm (Result) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 642.10 m 558 642.10 l S
+0.960 0.975 0.960 rg 54 617.10 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 642.10 m 558 642.10 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 629.10 Tm (Unauthenticated assistant API access) Tj ET
+0.88 0.91 0.88 RG 0.4 w 227.60 617.10 m 227.60 642.10 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 629.10 Tm (Confirmed the endpoint requires authentication.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 617.10 m 558 617.10 l S
+1.000 1.000 1.000 rg 54 584.70 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 617.10 m 558 617.10 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 604.10 Tm (Administrator dashboard and queries) Tj ET
+0.88 0.91 0.88 RG 0.4 w 227.60 584.70 m 227.60 617.10 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 604.10 Tm (Verified dashboard rendering, role identity, statistics, attendance, classroom,) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 593.90 Tm (and examination responses.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 584.70 m 558 584.70 l S
+0.960 0.975 0.960 rg 54 552.30 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 584.70 m 558 584.70 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 571.70 Tm (Faculty dashboard and queries) Tj ET
+0.88 0.91 0.88 RG 0.4 w 227.60 552.30 m 227.60 584.70 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 571.70 Tm (Verified dashboard rendering, today...s schedule, assigned-subject attendance,) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 561.50 Tm (class summary, and assignments.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 552.30 m 558 552.30 l S
+1.000 1.000 1.000 rg 54 519.90 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 552.30 m 558 552.30 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 539.30 Tm (Student dashboard and queries) Tj ET
+0.88 0.91 0.88 RG 0.4 w 227.60 519.90 m 227.60 552.30 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 539.30 Tm (Verified dashboard rendering, personal attendance, timetable, exams,) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 529.10 Tm (assignments, and campus notices.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 519.90 m 558 519.90 l S
+0.960 0.975 0.960 rg 54 487.50 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 519.90 m 558 519.90 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 506.90 Tm (History isolation and clear) Tj ET
+0.88 0.91 0.88 RG 0.4 w 227.60 487.50 m 227.60 519.90 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 506.90 Tm (Verified conversation history is per user and clearing removes the current) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 496.70 Tm (user...s conversation.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 487.50 m 558 487.50 l S
+1.000 1.000 1.000 rg 54 455.10 504 32.40 re f
+0.84 0.88 0.85 RG 0.45 w 54 487.50 m 558 487.50 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 474.50 Tm (Input validation and assets) Tj ET
+0.88 0.91 0.88 RG 0.4 w 227.60 455.10 m 227.60 487.50 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 474.50 Tm (Verified empty and oversized messages are rejected and SmartBuddy JS/CSS assets) Tj ET
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 464.30 Tm (are served.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 455.10 m 558 455.10 l S
+0.960 0.975 0.960 rg 54 430.10 504 25.00 re f
+0.84 0.88 0.85 RG 0.45 w 54 455.10 m 558 455.10 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 60.00 442.10 Tm (Source syntax) Tj ET
+0.88 0.91 0.88 RG 0.4 w 227.60 430.10 m 227.60 455.10 l S
+BT /F1 8.20 Tf 0.200 0.267 0.227 rg 1 0 0 1 233.60 442.10 Tm (Python syntax compilation and JavaScript syntax check passed.) Tj ET
+0.84 0.88 0.85 RG 0.45 w 54 430.10 m 558 430.10 l S
+BT /F1 9.00 Tf 0.443 0.502 0.463 rg 1 0 0 1 54.00 408.10 Tm (The checks exercised server routes and static asset availability. They did not include a browser automation run,) Tj ET
+BT /F1 9.00 Tf 0.443 0.502 0.463 rg 1 0 0 1 54.00 396.22 Tm (visual screenshot review, or manual testing across physical mobile devices.) Tj ET
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 357.34 Tm (8. Limitations and Future Work) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 337.34 Tm (... The built-in assistant uses keyword-based intent matching. More flexible question understanding) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 324.14 Tm (depends on configuring an LLM endpoint.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 307.69 Tm (... The assistant reports current attendance summaries based on available attendance records; it does) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 294.49 Tm (not mark attendance or modify academic records.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 278.04 Tm (... Classroom and examination responses guide administrators to existing modules; SmartBuddy does not) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 264.84 Tm (create or edit schedules through chat.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 248.39 Tm (... Smart Campus space illustrations are not connected to live room inventory, opening hours, maps,) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 235.19 Tm (events, or bookings.) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 218.74 Tm (... Potential next steps include live campus event data, searchable building maps, room availability) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 205.54 Tm (integrations, browser-based accessibility review, and broader question-intent tests.) Tj ET
+BT /F2 16.00 Tf 0.208 0.337 0.282 rg 1 0 0 1 54.00 170.59 Tm (9. Conclusion) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 150.59 Tm (SmartBuddy adds a shared assistant entry point to the three authenticated SmartClass workspaces while) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 137.39 Tm (reusing existing authentication, database access, and conversation storage. Its role-specific query) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 124.19 Tm (logic provides useful academic and operational summaries and keeps student and faculty data within the) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 110.99 Tm (appropriate scope. Smart Campus adds an exploratory visual layer that complements the operational) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 97.79 Tm (dashboards. Together, the enhancements make SmartClass more approachable while leaving its core) Tj ET
+BT /F1 10.00 Tf 0.204 0.267 0.231 rg 1 0 0 1 54.00 84.59 Tm (timetable, attendance, and examination workflows intact.) Tj ET
+0.863 0.898 0.867 RG 54 42 m 558 42 l S
+BT /F1 8 Tf 0.46 0.53 0.48 rg 1 0 0 1 250 28 Tm (SmartBuddy & Smart Campus  /  Page 5) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+xref
+0 15
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000148 00000 n 
+0000000245 00000 n 
+0000000347 00000 n 
+0000001261 00000 n 
+0000001397 00000 n 
+0000007787 00000 n 
+0000007923 00000 n 
+0000015607 00000 n 
+0000015744 00000 n 
+0000023009 00000 n 
+0000023147 00000 n 
+0000030701 00000 n 
+trailer
+<< /Size 15 /Root 1 0 R >>
+startxref
+30839
+%%EOF

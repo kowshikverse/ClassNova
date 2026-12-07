@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus | SmartClass</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/CSS/style.css">
+</head>
+<body>
+<div class="app-layout campus-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand"><h2><span class="brand-symbol">S</span> SmartClass</h2><span>Your campus, connected</span></div>
+        <ul class="sidebar-nav">
+            <li class="sidebar-section">Explore</li>
+            <li><a href="#discover" class="active"><span class="icon">&#10024;</span> Discover</a></li>
+            <li><a href="#spaces"><span class="icon">&#127963;</span> Spaces</a></li>
+            <li><a href="#community"><span class="icon">&#9829;</span> Community</a></li>
+            <li class="sidebar-section">Workspace</li>
+            {% if current_user.role == 'student' %}<li><a href="/student-view"><span class="icon">&#128197;</span> My timetable</a></li>
+            {% elif current_user.role == 'faculty' %}<li><a href="/faculty-view"><span class="icon">&#128197;</span> My schedule</a></li>
+            {% else %}<li><a href="/dashboard"><span class="icon">&#9632;</span> Dashboard</a></li>{% endif %}
+        </ul>
+        <div class="campus-sidebar-note"><span class="campus-live-dot"></span><span><b>All in one place</b><small>Your learning day, made lighter.</small></span></div>
+        <div class="campus-logout"><button class="btn btn-secondary btn-full btn-sm" onclick="logout()">Log out</button></div>
+    </aside>
+    <main class="main-content campus-main">
+        <header class="app-header">
+            <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleAppNavigation(this)"><span></span><span></span><span></span></button>
+            <div class="app-header-brand"><strong>Campus spaces</strong><span>A little more room to explore</span></div>
+            <div class="app-header-user"><span class="header-avatar">{{ (current_user.username[:1] or 'S')|upper }}</span><span><b>{{ current_user.username }}</b><small>{{ current_user.role|title }}</small></span></div>
+        </header>
+        <section class="campus-hero" id="discover">
+            <div class="campus-hero-copy"><span class="campus-eyebrow"><i></i> THE SMARTCLASS CAMPUS GUIDE</span><h1>Make room for<br><em>what matters.</em></h1><p>Your classes are only part of the story. Find a quieter corner, follow a new idea, and make this campus yours.</p><div class="campus-hero-actions"><a class="campus-primary-link" href="#spaces">Explore your campus <span>↘</span></a><span class="campus-hero-caption">A calmer way to find your next step.</span></div></div>
+            <div class="campus-orbit" aria-hidden="true"><div class="orbit-ring orbit-ring-one"></div><div class="orbit-ring orbit-ring-two"></div><div class="orbit-sun">S<span>✳</span></div><span class="orbit-label orbit-label-top">THINK</span><span class="orbit-label orbit-label-bottom">GROW</span><span class="orbit-star star-one">✳</span><span class="orbit-star star-two">✦</span><span class="orbit-dot dot-one"></span><span class="orbit-dot dot-two"></span></div>
+            <div class="campus-hero-index"><span>01</span><span class="index-line"></span><span>YOUR CAMPUS, IN SYNC</span></div>
+        </section>
+        <section class="campus-section" id="spaces">
+            <div class="campus-section-heading"><div><span class="campus-eyebrow campus-eyebrow-dark">A GOOD PLACE TO BEGIN</span><h2>Find your kind of space.</h2><p>For deep focus, fresh air, or a change of scene.</p></div><span class="campus-text-link">Made for your day <span>✳</span></span></div>
+            <div class="campus-space-grid">
+                <article class="space-card space-card-focus"><div class="space-art art-focus"><span class="art-sun"></span><span class="art-window"></span><span class="art-chair"></span><span class="art-leaf">✳</span></div><div class="space-card-meta"><span>01 / FIND YOUR FOCUS</span><span class="space-card-arrow">↗</span></div><h3>A quiet corner</h3><p>Take a breath. Get into the flow. Let one good idea lead to another.</p></article>
+                <article class="space-card space-card-create"><div class="space-art art-create"><span class="art-circle"></span><span class="art-grid"></span><span class="art-pencil">✳</span></div><div class="space-card-meta"><span>02 / MAKE SOMETHING</span><span class="space-card-arrow">↗</span></div><h3>Room to create</h3><p>Bring your questions, your notes, and the thought you cannot quite shake.</p></article>
+                <article class="space-card space-card-reset"><div class="space-art art-reset"><span class="art-horizon"></span><span class="art-moon">☼</span><span class="art-plant">♧</span></div><div class="space-card-meta"><span>03 / RESET YOUR PACE</span><span class="space-card-arrow">↗</span></div><h3>A moment outside</h3><p>A little sunlight and a new perspective can go a long way.</p></article>
+            </div>
+        </section>
+        <section class="campus-community" id="community"><div class="community-mark" aria-hidden="true">✳</div><div class="community-copy"><span class="campus-eyebrow">GOOD THINGS HAPPEN TOGETHER</span><h2>There is more than<br>one way to belong.</h2><p>Say hello, ask a question, or share something your community should know.</p></div><div class="community-actions"><a href="{% if current_user.role == 'student' %}/student-view{% elif current_user.role == 'faculty' %}/faculty-view{% else %}/dashboard{% endif %}" class="community-action"><span class="action-icon">↗</span><span><b>Back to your workspace</b><small>Pick up where you left off</small></span></a><a href="{% if current_user.role == 'student' %}/student-view{% elif current_user.role == 'faculty' %}/faculty-view{% else %}/dashboard{% endif %}" class="community-action"><span class="action-icon">✉</span><span><b>Stay in the loop</b><small>Find campus announcements</small></span></a></div></section>
+        <footer class="campus-footer"><span>SMARTCLASS <i>✳</i> A LITTLE MORE IN SYNC</span><span>Made for curious minds.</span></footer>
+    </main>
+</div>
+<script src="/static/JS/app.js"></script>
+</body>
+</html>

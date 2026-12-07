@@ -15,6 +15,7 @@
             <span>Student workspace</span>
         </div>
         <ul class="sidebar-nav">
+            <li><a href="/campus"><span class="icon">&#10024;</span> Campus</a></li>
             <li><a href="#" class="active" onclick="return showStudentSection(event, 'timetable')"><span class="icon">&#128197;</span> My Timetable</a></li>
             <li><a href="#" onclick="return showStudentSection(event, 'academic')"><span class="icon">&#128200;</span> Academic Progress</a></li>
             <li><a href="#" onclick="return showStudentSection(event, 'exams')"><span class="icon">&#128221;</span> Examinations</a></li>
@@ -175,12 +176,6 @@
     document.getElementById('support-form')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;const r=await API.post('/api/student/support',{subject:f.subject.value,message:f.message.value});if(r?.error){alert(r.error);return;}f.reset();loadStudentSupport();});
     document.getElementById('leave-form')?.addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget;const r=await API.post('/api/student/leaves',{start_date:f.start_date.value,end_date:f.end_date.value,reason:f.reason.value});if(r?.error){alert(r.error);return;}f.reset();loadStudentLeaves();});
 
-    function installStudentChat(){const root=document.createElement('div');root.className='student-chat';root.innerHTML='<button class="chat-launch" aria-label="Open student assistant" onclick="this.parentElement.classList.toggle(\'open\')">✦</button><div class="chat-panel"><header><strong>SmartClass Assistant</strong><button type="button" onclick="clearStudentChat()">Clear</button></header><div id="chat-history" class="chat-history"><p>Ask about attendance, exams, timetable, marks, or assignments.</p></div><div class="chat-suggestions"><button onclick="askStudentQuestion(\'What is my attendance?\')">My attendance</button><button onclick="askStudentQuestion(\'When is my next exam?\')">Next exam</button></div><form id="chat-form"><input name="message" maxlength="1000" placeholder="Ask a question…" required><button>Send</button></form></div>';document.body.append(root);root.querySelector('#chat-form').addEventListener('submit',sendStudentChat);loadStudentChat();}
-    async function loadStudentChat(){const rows=await API.get('/api/student/chat');if(!Array.isArray(rows))return;const el=document.getElementById('chat-history');el.innerHTML=rows.map(x=>`<div class="chat-message ${x.role==='user'?'user':'assistant'}">${htmlText(x.message)}</div>`).join('')||'<p>Ask about attendance, exams, timetable, marks, or assignments.</p>';el.scrollTop=el.scrollHeight;}
-    async function sendStudentChat(e){e.preventDefault();const f=e.currentTarget;const text=f.message.value.trim();if(!text)return;const el=document.getElementById('chat-history');el.insertAdjacentHTML('beforeend',`<div class="chat-message user">${text.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}</div><div class="chat-message assistant typing">Thinking…</div>`);f.reset();el.scrollTop=el.scrollHeight;const r=await API.post('/api/student/chat',{message:text});await loadStudentChat();if(r?.error)el.insertAdjacentHTML('beforeend',`<p class="text-muted">${r.error}</p>`);}
-    function askStudentQuestion(q){document.querySelector('#chat-form [name=message]').value=q;document.querySelector('#chat-form').requestSubmit();}
-    async function clearStudentChat(){await API.del('/api/student/chat');loadStudentChat();}
-
     async function loadStudentNotifications() {
         const data = await API.get('/api/notifications');
         const el = document.getElementById('stu-notif-list');
@@ -225,7 +220,6 @@
         STUDENT_NOTIFICATIONS = STUDENT_NOTIFICATIONS.map(n => ({ ...n, is_read: 1 }));
         updateNotificationBadge();
         loadStudentNotifications();
-        installStudentChat();
     }
 
     async function clearStudentNotification(notificationId) {
@@ -265,5 +259,6 @@
         loadStudentNotifications();
     });
 </script>
+<script src="/static/JS/smartbuddy.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@
             <span>Faculty workspace</span>
         </div>
         <ul class="sidebar-nav">
+            <li><a href="/campus"><span class="icon">&#10024;</span> Campus</a></li>
             <li><a href="#" class="active" onclick="return showFacultySection(event, 'schedule')"><span class="icon">&#128197;</span> My Schedule</a></li>
             <li><a href="#" onclick="return showFacultySection(event, 'attendance')"><span class="icon">&#9989;</span> Attendance</a></li>
             <li><a href="#" onclick="return showFacultySection(event, 'swap')"><span class="icon">&#128260;</span> Swap Requests</a></li>
@@ -365,5 +366,6 @@
         document.getElementById('attendance-date')?.setAttribute('value',new Date().toISOString().slice(0,10));
     });
 </script>
+<script src="/static/JS/smartbuddy.js"></script>
 </body>
 </html>
