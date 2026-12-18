@@ -13,11 +13,19 @@ from flask import Flask, request, jsonify, render_template, session, redirect, u
 
 from ML.pipeline import SchedulingPipeline
 
-app = Flask(__name__)
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FRONTEND_DIR = os.path.join(PROJECT_ROOT, 'frontend')
+DATABASE_DIR = os.path.join(PROJECT_ROOT, 'database')
+
+app = Flask(
+    __name__,
+    template_folder=os.path.join(FRONTEND_DIR, 'templates'),
+    static_folder=os.path.join(FRONTEND_DIR, 'static'),
+)
 app.secret_key = os.environ.get('SECRET_KEY', 'smart-scheduler-secret-2025')
 
 DB_PATH = os.path.abspath(os.environ.get(
-    'DATABASE_PATH', os.path.join(os.path.dirname(__file__), 'database', 'scheduler.db')
+    'DATABASE_PATH', os.path.join(DATABASE_DIR, 'scheduler.db')
 ))
 
 
@@ -54,8 +62,8 @@ def get_json_data():
 def init_db():
     """Initialize database from schema and seed files."""
     db = sqlite3.connect(DB_PATH)
-    schema_path = os.path.join(os.path.dirname(__file__), 'database', 'schema.sql')
-    seed_path = os.path.join(os.path.dirname(__file__), 'database', 'seed_data.sql')
+    schema_path = os.path.join(DATABASE_DIR, 'schema.sql')
+    seed_path = os.path.join(DATABASE_DIR, 'seed_data.sql')
 
     with open(schema_path) as f:
         db.executescript(f.read())

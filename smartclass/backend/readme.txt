@@ -7,7 +7,7 @@ An intelligent system that automatically generates optimized, conflict-free acad
 
 ```bash
 # Install dependencies
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 
 # Run the application
 cd backend
@@ -49,6 +49,7 @@ Yogi/
 │   │   ├── decision_tree.py    # Pattern learning from historical data
 │   │   ├── clustering.py       # K-Means classroom utilization analysis
 │   │   └── pipeline.py         # ML Pipeline orchestrator
+├── frontend/
 │   ├── templates/
 │   │   ├── login.html          # Login page
 │   │   ├── dashboard.html      # Admin dashboard
@@ -57,6 +58,11 @@ Yogi/
 │   └── static/
 │       ├── css/style.css       # Application styles
 │       └── js/app.js           # Frontend JavaScript
+├── backend/
+│   ├── app.py                  # Flask application (REST API + routes)
+│   ├── ML/                     # Scheduling algorithms
+│   ├── requirements.txt
+│   └── wsgi.py
 │   ├── database/
 │   │   ├── schema.sql          # Database schema
 │   │   ├── seed_data.sql       # Sample data

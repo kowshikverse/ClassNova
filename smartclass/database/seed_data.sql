@@ -96,7 +96,7 @@ INSERT INTO classrooms (name, building, floor, capacity, room_type, has_projecto
 
 -- Faculty
 INSERT INTO faculty (name, email, department_id, designation, max_hours_per_day, max_hours_per_week) VALUES
-('Dr. Anand Kumar', 'anand@univ.edu', 1, 'Professor', 5, 20),
+('Kowshik', 'anand@univ.edu', 1, 'Professor', 5, 20),
 ('Prof. Neha Verma', 'neha@univ.edu', 1, 'Asst. Professor', 6, 24),
 ('Dr. Rajesh Iyer', 'rajesh@univ.edu', 1, 'Assoc. Professor', 5, 22),
 ('Prof. Priya Nair', 'priya@univ.edu', 1, 'Asst. Professor', 6, 24),
