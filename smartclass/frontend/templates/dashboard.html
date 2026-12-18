@@ -6,6 +6,8 @@
     <title>Dashboard - Smart Timetable Scheduler</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/CSS/style.css">
+    <link rel="stylesheet" href="/static/CSS/premium.css">
+    <link rel="stylesheet" href="/static/CSS/layout-enhancements.css">
 </head>
 <body>
 <div class="app-layout">
@@ -48,7 +50,12 @@
         <header class="app-header">
             <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleAppNavigation(this)"><span></span><span></span><span></span></button>
             <div class="app-header-brand"><strong>SmartClass</strong><span>Academic workspace</span></div>
-            <div class="app-header-user"><span class="header-avatar">A</span><span><b>Administrator</b><small>Admin workspace</small></span></div>
+            <div class="header-utilities">
+                <span class="today-chip" data-current-date></span>
+                <label class="app-search" aria-label="Search this page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input class="workspace-search" type="search" placeholder="Search workspace" autocomplete="off"></label>
+                <button class="header-icon-button" type="button" aria-label="Open notifications" onclick="showSection(event, 'notifications')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg></button>
+            </div>
+            <div class="app-header-user"><span class="header-avatar">{{ (current_user.username[:1] or 'A')|upper }}</span><span><b>{{ current_user.username }}</b><small>Administrator</small></span></div>
         </header>
         <div id="alert-area"></div>
 
@@ -58,6 +65,11 @@
                 <div><p class="section-kicker">OVERVIEW</p><h1>Campus overview</h1><p class="section-description">Here’s what’s happening across your campus.</p></div>
             </div>
 
+            <div class="overview-hero">
+                <div><span class="overview-kicker"><i></i> SMARTCLASS INTELLIGENCE</span><h2>Your campus, <em>in sync.</em></h2><p>Plan the week, balance spaces, and keep every class moving.</p></div>
+                <div class="overview-actions"><button class="btn btn-primary" onclick="showSection(event, 'generate')"><span aria-hidden="true">✦</span> Generate with AI</button><button class="btn btn-secondary" onclick="showSection(event, 'view-tt')">View timetable <span aria-hidden="true">↗</span></button></div>
+                <span class="overview-orbit" aria-hidden="true"></span>
+            </div>
             <div class="stats-grid">
                 <div class="stat-card">
                     <div class="stat-icon blue">&#127963;</div>
@@ -85,10 +97,30 @@
                     <div class="stat-label">Classrooms</div>
                 </div>
                 <div class="stat-card">
+                    <div class="stat-icon blue">&#10003;</div>
+                    <div class="stat-value" id="stat-available-classrooms">--</div>
+                    <div class="stat-label">Available Classrooms</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">&#128101;</div>
+                    <div class="stat-value" id="stat-students">0</div>
+                    <div class="stat-label">Students</div>
+                </div>
+                <div class="stat-card">
                     <div class="stat-icon cyan">&#128197;</div>
                     <div class="stat-value" id="stat-entries">0</div>
                     <div class="stat-label">Scheduled Classes</div>
                 </div>
+            </div>
+
+            <div class="panel weekly-overview-panel">
+                <div class="panel-header"><div><h3>Weekly timetable</h3><p class="panel-description">Classes from the latest generated schedule</p></div><button class="btn btn-secondary btn-sm" type="button" onclick="loadOverviewWeek()">Refresh</button></div>
+                <div class="panel-body"><div id="overview-week-tabs" class="week-tabs" role="tablist" aria-label="Weekdays"></div><div id="overview-week-content" class="week-agenda" aria-live="polite"><p class="text-muted">Loading your latest schedule...</p></div></div>
+            </div>
+
+            <div class="dashboard-panels overview-updates">
+                <div class="panel"><div class="panel-header"><div><h3>Upcoming classes</h3><p class="panel-description">Today's classes from the latest schedule</p></div></div><div class="panel-body" id="overview-upcoming-classes"><p class="text-muted">Loading today's schedule...</p></div></div>
+                <div class="panel"><div class="panel-header"><div><h3>Recent notifications</h3><p class="panel-description">Latest campus updates</p></div><button class="btn btn-secondary btn-sm" type="button" onclick="showSection(event, 'notifications')">View all</button></div><div class="panel-body" id="overview-recent-notifications"><p class="text-muted">Loading campus updates...</p></div></div>
             </div>
 
             <div class="dashboard-panels">
@@ -434,6 +466,7 @@
 </div>
 
 <script src="/static/JS/app.js"></script>
+<script src="/static/JS/premium-ui.js"></script>
 <script>
     let currentSection = 'overview';
 

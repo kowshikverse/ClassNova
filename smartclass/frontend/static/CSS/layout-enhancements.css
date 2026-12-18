@@ -1,0 +1,130 @@
+/* Layout and interaction refinements; theme colors, fonts and navigation stay in premium.css. */
+.main-content { max-width: 1760px; }
+.section { min-width: 0; }
+.section > .top-bar { margin-bottom: 24px; }
+.section-description { max-width: 68ch; }
+
+/* Overview metrics get a clear four-card lead, followed by catalog totals. */
+.section#sec-overview > .stats-grid {
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-areas: 'rooms faculty students lectures' 'available departments courses subjects';
+    align-items: stretch;
+}
+.section#sec-overview > .stats-grid .stat-card { min-height: 132px; transform-style: preserve-3d; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(1) { grid-area: departments; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(2) { grid-area: courses; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(3) { grid-area: subjects; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(4) { grid-area: faculty; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(5) { grid-area: rooms; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(6) { grid-area: available; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(7) { grid-area: students; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(8) { grid-area: lectures; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(-n+3) { min-height: 102px; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(-n+3) .stat-value { font-size: 23px; }
+.section#sec-overview > .stats-grid .stat-card .stat-label::after {
+    display: block; margin-top: 5px; opacity: .72; font-size: 8px; font-weight: 400; letter-spacing: .05px;
+}
+.section#sec-overview > .stats-grid .stat-card:nth-child(1) .stat-label::after { content: 'Academic units'; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(2) .stat-label::after { content: 'Programs of study'; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(3) .stat-label::after { content: 'Course catalog'; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(4) .stat-label::after { content: 'Registered teaching staff'; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(5) .stat-label::after { content: 'Learning spaces'; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(6) .stat-label::after { content: 'With at least one open weekly slot'; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(7) .stat-label::after { content: 'Students in the roster'; }
+.section#sec-overview > .stats-grid .stat-card:nth-child(8) .stat-label::after { content: 'Saved timetable entries'; }
+
+.stats-grid { align-items: stretch; }
+.stat-card { transform-style: preserve-3d; animation: layout-card-enter .48s cubic-bezier(.2,.7,.2,1) both; }
+.stat-card:nth-child(2) { animation-delay: 45ms; }
+.stat-card:nth-child(3) { animation-delay: 90ms; }
+.stat-card:nth-child(4) { animation-delay: 135ms; }
+.stat-card:nth-child(5) { animation-delay: 180ms; }
+.stat-card:nth-child(6) { animation-delay: 225ms; }
+.stat-card:nth-child(7) { animation-delay: 270ms; }
+.stat-card .stat-icon { transition: transform .25s cubic-bezier(.2,.7,.2,1); }
+.stat-card:hover .stat-icon { transform: translateY(-2px) rotate(-5deg) scale(1.06); }
+.stat-card:hover { transform: perspective(900px) translateY(-4px) rotateX(.45deg) rotateY(-.35deg); }
+.panel { min-width: 0; transition: transform .22s ease, box-shadow .22s ease; }
+.dashboard-panels { align-items: stretch; grid-auto-rows: minmax(min-content,auto); }
+.dashboard-panels > .panel { height: 100%; }
+.panel-header { flex-wrap: wrap; }
+.panel-body { min-width: 0; }
+.overview-hero { min-height: 182px; }
+.weekly-overview-panel .panel-body { padding-top: 16px; }
+.overview-updates .panel-body { min-height: 210px; }
+.overview-updates .upcoming-class, .overview-updates .recent-notification { min-height: 56px; }
+.utilization-summary { min-height: 88px; }
+
+/* Role dashboards use real schedule and academic metrics in a consistent card row. */
+.role-summary-grid { grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0 0 20px; }
+.role-summary-grid .stat-card { min-height: 112px; }
+.role-summary-grid .stat-card .stat-value { margin-top: 8px; }
+.role-summary-grid .stat-card .stat-label::after { display: block; margin-top: 5px; opacity: .72; font-size: 8px; font-weight: 400; }
+.role-summary-grid .stat-card:nth-child(1) .stat-label::after { content: 'In your current timetable'; }
+.role-summary-grid .stat-card:nth-child(2) .stat-label::after { content: 'Across the teaching week'; }
+.role-summary-grid .stat-card:nth-child(3) .stat-label::after { content: 'Rooms in your schedule'; }
+.section#stu-timetable > .stats-grid .stat-card { min-height: 116px; }
+.section#stu-timetable > .stats-grid .stat-card:nth-child(1) { transform: translateY(0); }
+.section#stu-timetable > .stats-grid .stat-card:nth-child(2) { border-top: 2px solid rgba(181,154,255,.42); }
+.section#stu-timetable > .stats-grid .stat-card:nth-child(3) { border-top: 2px solid rgba(105,229,228,.38); }
+
+/* The grid can switch between a full week and one selected day without changing its data. */
+.timetable-view-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 13px; }
+.timetable-view-mode, .timetable-day-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
+.timetable-view-tools button { min-height: 31px; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: inherit; cursor: pointer; font-size: 9px; transition: transform .16s ease, background .16s ease, border-color .16s ease; }
+.timetable-view-tools button:hover { transform: translateY(-1px); }
+.timetable-view-tools button[aria-pressed="true"] { border-color: var(--sc-line); background: var(--sc-surface-strong); }
+.timetable-grid { min-width: 860px; }
+.timetable-grid.is-daily { min-width: min(100%,540px); }
+.timetable-grid > [hidden] { display: none !important; }
+.table-responsive, #fac-timetable, #stu-tt-display { max-width: 100%; overflow-x: auto; overscroll-behavior-inline: contain; }
+.timetable-grid .cell, .timetable-grid .break-cell { transition: filter .16s ease, transform .16s ease; }
+.timetable-grid .class-block { min-height: 48px; transition: transform .18s ease, box-shadow .18s ease; }
+.timetable-grid .class-block:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.14); }
+.week-tab, .tab { transition: color .18s ease, background .18s ease, border-color .18s ease, transform .18s ease; }
+.week-tab:active, .tab:active { transform: scale(.97); }
+
+/* Management and analytics pages remain compact on wide displays and scroll safely on mobile. */
+.section[id^="sec-"] .panel { margin-bottom: 18px; }
+.section[id^="sec-"] .form-row { align-items: end; }
+.section[id^="sec-"] .data-table { min-width: 520px; }
+.section[id^="sec-"] .table-responsive { border-radius: 10px; }
+#sec-analytics .dashboard-panels { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#sec-analytics .dashboard-panels .panel-body { min-height: 250px; }
+.chart-track { overflow: hidden; }
+.chart-fill, .progress-bar .fill { transform-origin: left center; animation: layout-bar-in .65s cubic-bezier(.2,.7,.2,1) both; }
+.modal-overlay.active .modal { animation: layout-modal-in .22s cubic-bezier(.2,.75,.25,1) both; }
+
+/* Loading states are revealed with a lightweight shimmer; content and APIs remain unchanged. */
+.is-skeleton { position: relative; min-height: 14px; overflow: hidden; border-radius: 6px; background: linear-gradient(90deg,rgba(255,255,255,.035),rgba(255,255,255,.09),rgba(255,255,255,.035)); color: transparent !important; }
+.is-skeleton::after { position: absolute; inset: 0; content: ''; transform: translateX(-100%); background: linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent); animation: layout-shimmer 1.35s ease-in-out infinite; }
+.motion-ready .scroll-reveal:not(.is-revealed) { opacity: 0; transform: translateY(12px); }
+.scroll-reveal { transition: opacity .45s ease, transform .45s cubic-bezier(.2,.7,.2,1); }
+.scroll-reveal.is-revealed { opacity: 1; transform: translateY(0); }
+@keyframes layout-card-enter { from { opacity: 0; transform: translate3d(0,12px,0) scale(.985); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
+@keyframes layout-bar-in { from { transform: scaleX(.02); } to { transform: scaleX(1); } }
+@keyframes layout-shimmer { to { transform: translateX(100%); } }
+@keyframes layout-modal-in { from { opacity: 0; transform: translateY(9px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+
+@media (max-width: 1100px) {
+    .section#sec-overview > .stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: 'rooms faculty' 'students lectures' 'available departments' 'courses subjects'; }
+}
+@media (max-width: 768px) {
+    .overview-hero { min-height: 0; }
+    .overview-updates .panel-body { min-height: 0; }
+    #sec-analytics .dashboard-panels { grid-template-columns: 1fr; }
+    .role-summary-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .timetable-view-tools { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 520px) {
+    .section#sec-overview > .stats-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+    .section#sec-overview > .stats-grid .stat-card { min-height: 112px; padding: 14px; }
+    .section#sec-overview > .stats-grid .stat-card:nth-child(-n+3) { min-height: 94px; }
+    .role-summary-grid { grid-template-columns: 1fr; }
+    .section#stu-timetable > .stats-grid { grid-template-columns: 1fr; }
+    .timetable-day-tabs { width: 100%; justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .stat-card, .scroll-reveal, .is-skeleton::after, .chart-fill, .progress-bar .fill, .modal-overlay.active .modal { animation: none !important; transition: none !important; }
+    .motion-ready .scroll-reveal:not(.is-revealed) { opacity: 1; transform: none; }
+}

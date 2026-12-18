@@ -35,7 +35,7 @@ The student assistant uses a grounded local FAQ/data response when no LLM endpoi
 
 ## Render deployment
 
-Set the Render service root directory to `smartclass/backend`, use `pip install -r requirements.txt` as the build command, and `gunicorn --preload wsgi:application` as the start command. Set `SECRET_KEY` to a private random value. The WSGI entry point runs the additive database initializer before serving requests. SQLite data on Render needs a mounted persistent disk; set `DATABASE_PATH` to a database file on that disk if records must survive instance replacement.
+Set the Render service root directory to `smartclass` (the project folder containing `backend`, `frontend`, and `database`). Use `pip install -r backend/requirements.txt` as the build command and `cd backend && gunicorn --preload wsgi:application` as the start command. The process starts in `backend` so `wsgi.py` can import `app`, while the project-level frontend and database files remain available. Set `SECRET_KEY` to a private random value. The WSGI entry point runs the additive database initializer before serving requests. SQLite data on Render needs a mounted persistent disk; set `DATABASE_PATH` to a database file on that disk if records must survive instance replacement.
 ## Project Structure
 
 ```

@@ -6,6 +6,8 @@
     <title>Student View - Smart Timetable Scheduler</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/CSS/style.css">
+    <link rel="stylesheet" href="/static/CSS/premium.css">
+    <link rel="stylesheet" href="/static/CSS/layout-enhancements.css">
 </head>
 <body>
 <div class="app-layout">
@@ -32,6 +34,7 @@
         <header class="app-header">
             <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleAppNavigation(this)"><span></span><span></span><span></span></button>
             <div class="app-header-brand"><strong>SmartClass</strong><span>Student workspace</span></div>
+            <div class="header-utilities"><span class="today-chip" data-current-date></span><label class="app-search" aria-label="Search this page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input class="workspace-search" type="search" placeholder="Search workspace" autocomplete="off"></label><button class="header-icon-button" type="button" aria-label="Open notifications" onclick="showStudentSection(event, 'notif')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg></button></div>
             <div class="app-header-user"><span class="header-avatar">{{ (current_user.username[:1] or 'S')|upper }}</span><span><b>{{ current_user.username }}</b><small>Student</small></span></div>
         </header>
         <!-- Timetable -->
@@ -112,6 +115,7 @@
 </div>
 
 <script src="/static/JS/app.js"></script>
+<script src="/static/JS/premium-ui.js"></script>
 <script>
     const CURRENT_USER = {{ current_user|tojson|safe }};
     let STUDENT_NOTIFICATIONS = [];

@@ -6,6 +6,8 @@
     <title>Faculty View - Smart Timetable Scheduler</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/static/CSS/style.css">
+    <link rel="stylesheet" href="/static/CSS/premium.css">
+    <link rel="stylesheet" href="/static/CSS/layout-enhancements.css">
 </head>
 <body>
 <div class="app-layout">
@@ -33,7 +35,8 @@
         <header class="app-header">
             <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleAppNavigation(this)"><span></span><span></span><span></span></button>
             <div class="app-header-brand"><strong>SmartClass</strong><span>Faculty workspace</span></div>
-            <div class="app-header-user"><span class="header-avatar">{{ (current_user.username[:1] or 'F')|upper }}</span><span><b>{{ current_user.username }}</b><small>Teacher</small></span></div>
+            <div class="header-utilities"><span class="today-chip" data-current-date></span><label class="app-search" aria-label="Search this page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg><input class="workspace-search" type="search" placeholder="Search workspace" autocomplete="off"></label><button class="header-icon-button" type="button" aria-label="Open announcements" onclick="showFacultySection(event, 'faculty-announcements')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"></path></svg></button></div>
+            <div class="app-header-user"><span class="header-avatar">{{ (current_user.username[:1] or 'F')|upper }}</span><span><b>{{ current_user.username }}</b><small>Faculty</small></span></div>
         </header>
         <div id="faculty-alert"></div>
 
@@ -41,6 +44,11 @@
         <section id="fac-schedule" class="section">
             <div class="top-bar">
                 <div><p class="section-kicker">TEACHING</p><h1>My Schedule</h1><p class="section-description">Your classes and campus commitments at a glance.</p></div>
+            </div>
+            <div class="stats-grid role-summary-grid" id="faculty-schedule-metrics" aria-label="Your schedule summary">
+                <div class="stat-card"><div class="stat-icon cyan" aria-hidden="true">&#128197;</div><div class="stat-value" data-faculty-metric="classes">--</div><div class="stat-label">Classes this week</div></div>
+                <div class="stat-card"><div class="stat-icon purple" aria-hidden="true">&#128336;</div><div class="stat-value" data-faculty-metric="days">--</div><div class="stat-label">Teaching days</div></div>
+                <div class="stat-card"><div class="stat-icon blue" aria-hidden="true">&#127970;</div><div class="stat-value" data-faculty-metric="rooms">--</div><div class="stat-label">Assigned rooms</div></div>
             </div>
             <div class="panel">
                 <div class="panel-header">
@@ -169,6 +177,7 @@
 </div>
 
 <script src="/static/JS/app.js"></script>
+<script src="/static/JS/premium-ui.js"></script>
 <script>
     const CURRENT_USER = {{ current_user|tojson }};
     let FACULTY_TIMETABLE_ENTRIES = [];
